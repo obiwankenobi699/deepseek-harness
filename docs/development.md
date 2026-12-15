@@ -54,6 +54,12 @@ Setup is complete when `pnpm run typecheck` exits successfully.
 
 ## Contributor reference
 
+### Offline session diagnostics
+
+Stop the harness and run `pnpm exec tsx scripts/dsh-session-doctor.ts <root> <session-id> [zstd|none]` from the repository root. Use the JSONL persistence root and the original session ID. Choose `zstd` (default) for `session.v4.jsonl.zstd` or `none` for `session.v4.jsonl`.
+
+Only the current format is inspected. The command reads the log into memory without modifying it. Exit code 0 means the storage scan found no pending recovery, 1 indicates an incomplete tail or interrupted turn, and 2 means inspection failed. Back up the session directory before resuming. The scan does not validate plugin replay or SQLite databases.
+
 ### TypeScript project layout
 
 The repository uses isolated Host and Client aggregates. An ordinary package is registered in exactly one aggregate — Host packages in [`tsconfig.host.json`](../tsconfig.host.json) and Client packages in [`tsconfig.client.json`](../tsconfig.client.json) — while shared leaf packages that both compiler faces type-check directly are referenced by both aggregates. Packages with distinct Host and Client compiler faces split into leaf configs referenced by their matching aggregate (enforced by [`scripts/check-workspace-constraints.ts`](../scripts/check-workspace-constraints.ts)).

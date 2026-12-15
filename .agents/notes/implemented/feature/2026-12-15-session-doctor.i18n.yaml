@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-12-15-session-doctor.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-12-15-session-doctor.md
+/agent-note-offline-session-diagnostics:
+  en: 5748e2d3314577cd
+  zh: 235bebb8b5b2403f
+/agent-note-offline-session-diagnostics/problem:
+  en: cb5c0cb1d6162321
+  zh: 509ba7dd1f2abf03
+/agent-note-offline-session-diagnostics/decision:
+  en: 8259064693ce37d3
+  zh: e6b859b306d1d310
+/agent-note-offline-session-diagnostics/alternatives-considered:
+  en: de5a75d0b2847f52
+  zh: d61a3f1ce817f75e
+/agent-note-offline-session-diagnostics/consequences:
+  en: acf291c2543ee537
+  zh: b67925bcbbb10b85

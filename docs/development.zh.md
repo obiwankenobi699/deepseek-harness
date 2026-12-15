@@ -58,6 +58,12 @@ pnpm run typecheck
 
 <a id="typescript-project-layout"></a>
 
+### 离线会话诊断
+
+停止 Harness 后，在仓库根目录运行 `pnpm exec tsx scripts/dsh-session-doctor.ts <root> <session-id> [zstd|none]`。使用 JSONL 持久化根目录和原始会话 ID。`session.v4.jsonl.zstd` 使用默认的 `zstd`，`session.v4.jsonl` 使用 `none`。
+
+命令只检查当前格式，将日志读入内存，不修改文件。退出码 0 表示存储扫描未发现待恢复的内容，1 表示尾部不完整或轮次中断，2 表示检查失败。恢复会话前请备份会话目录。扫描不验证插件回放或 SQLite 数据库。
+
 ### TypeScript 项目布局
 
 仓库使用相互隔离的 Host 与 Client aggregate。普通包只登记进其中一个 aggregate——Host 包进入 [`tsconfig.host.json`](../tsconfig.host.json)，Client 包进入 [`tsconfig.client.json`](../tsconfig.client.json)——需要两侧直接对同一份源码做类型检查的共享 leaf 包由两个 aggregate 同时引用。具有不同 Host 与 Client compiler face 的包拆分为各自的 leaf 配置并由对应 aggregate 引用（由 [`scripts/check-workspace-constraints.ts`](../scripts/check-workspace-constraints.ts) 强制检查）。
